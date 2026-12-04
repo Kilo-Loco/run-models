@@ -14,3 +14,5 @@ Each model lives at `models/<lab>/<model>/`. The root README and every model pag
 - Every number needs a method line and a date next to it. Prices move; say which day.
 - Keep large video files out of git (GitHub rejects files over 100 MB). Link to YouTube instead and keep stills here.
 - Never commit API keys, `.env` files, or account exports.
+
+Agents: see [AGENTS.md](AGENTS.md).

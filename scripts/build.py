@@ -7,7 +7,9 @@
 Standard library only (Python 3.9+).
 """
 import json
+import re
 import sys
+from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
@@ -17,6 +19,41 @@ DEPLOY_URL = "https://console.runpod.io/deploy?template={id}"
 BADGE_COLOR = "673AB7"
 GENERATED = "<!-- GENERATED FILE: edit model.json / benchmarks.md and run `python3 scripts/build.py`. -->\n"
 REQUIRED = ["name", "lab", "modality", "summary", "huggingface", "templates"]
+SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+TEMPLATE_ID = re.compile(r"^[a-z0-9]{10}$")
+
+
+def validate(m, path):
+    """Fail loudly on the mistakes an agent or a tired human is most likely to make."""
+    errs = []
+    lab_dir, model_dir = path.parent.parent.name, path.parent.name
+    for d in (lab_dir, model_dir):
+        if not SLUG.match(d):
+            errs.append(f"folder '{d}' must be a lowercase-hyphen slug")
+    if not isinstance(m["modality"], list) or not m["modality"]:
+        errs.append("modality must be a non-empty list")
+    if not m["huggingface"].startswith("https://huggingface.co/"):
+        errs.append("huggingface must be an https://huggingface.co/ URL")
+    if m.get("last_tested"):
+        try:
+            date.fromisoformat(m["last_tested"])
+        except ValueError:
+            errs.append(f"last_tested '{m['last_tested']}' must be YYYY-MM-DD")
+    if not m["templates"]:
+        errs.append("templates must not be empty (use public: false for a private one)")
+    for t in m["templates"]:
+        if t.get("type") not in ("pod", "serverless"):
+            errs.append(f"template '{t.get('label')}': type must be 'pod' or 'serverless'")
+        if t.get("public") and not TEMPLATE_ID.match(t.get("id") or ""):
+            errs.append(f"template '{t.get('label')}': public template needs a 10-char lowercase id, got {t.get('id')!r}")
+        if not t.get("public") and t.get("id"):
+            errs.append(f"template '{t.get('label')}': private template must not have an id in a public repo")
+    for key in ("article", "video"):
+        v = m.get(key)
+        if v is not None and not (isinstance(v, dict) and str(v.get("url", "")).startswith("https://") and v.get("title")):
+            errs.append(f"{key} must be null or {{\"title\": ..., \"url\": \"https://...\"}}")
+    if errs:
+        sys.exit(f"{path.relative_to(ROOT)}:\n  " + "\n  ".join(errs))
 
 
 def badge(label, url):
@@ -37,15 +74,15 @@ def deploy_badges(m, with_gpu_label=True):
 
 
 def load():
-    models = []
+    models, lab_dirs = [], {}
     for path in sorted(MODELS.glob("*/*/model.json")):
         m = json.loads(path.read_text())
         missing = [k for k in REQUIRED if k not in m]
         if missing:
             sys.exit(f"{path}: missing required keys {missing}")
-        for t in m["templates"]:
-            if t.get("public") and not t.get("id"):
-                sys.exit(f"{path}: public template '{t.get('label')}' has no id")
+        validate(m, path)
+        if lab_dirs.setdefault(m["lab"], path.parent.parent.name) != path.parent.parent.name:
+            sys.exit(f"{path}: lab '{m['lab']}' is already under models/{lab_dirs[m['lab']]}/")
         m["_dir"] = path.parent
         m["_rel"] = path.parent.relative_to(ROOT).as_posix()
         models.append(m)
