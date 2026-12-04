@@ -22,6 +22,10 @@ Amazon's open-weights 1.1T-parameter MoE (55B active, MXFP4) with a native 1M-to
 |---|---|---|---|---|
 | 4x B300 | pod | 4x B300 288GB | $41.96/hr (Secure Cloud list rate, 2026-12-02) | [`wh929lmdse`](https://console.runpod.io/deploy?template=wh929lmdse) |
 
+## Article and video
+
+- Article: [How to Run Amazon Ergo on Runpod: Setup and Benchmarks](https://www.runpod.io/blog/how-to-run-amazon-ergo-on-runpod)
+
 ## Known limits
 
 - Blackwell only (MXFP4 kernels need SM100+). Only 4x B300 was tested; 8x B200 was not.
