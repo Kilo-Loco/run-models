@@ -27,6 +27,12 @@ One-click Runpod templates for new open models, with the benchmarks we ran on th
 |---|---|---|---|---|---|---|
 | **Mistral Multimodal Embed 1B** | Embedding, Multimodal | 16 GB | [![Deploy 16 GB](https://img.shields.io/badge/Deploy_16_GB-673AB7?style=flat)](https://console.runpod.io/deploy?template=g0zd8owiz3)<br>[![Deploy 24 GB](https://img.shields.io/badge/Deploy_24_GB-673AB7?style=flat)](https://console.runpod.io/deploy?template=vgzykaym4v) | [Benchmarks & notes](models/mistral-ai/mistral-multimodal-embed-1b/README.md) | - | - |
 
+### Qwen
+
+| Model | Type | Min GPU | Deploy | Details | Article | Video |
+|---|---|---|---|---|---|---|
+| **Qwen4 35B A3B** | Text, Multimodal | 48 GB (FP8) | [![Deploy 48 GB (FP8)](https://img.shields.io/badge/Deploy_48_GB_%28FP8%29-673AB7?style=flat)](https://console.runpod.io/deploy?template=668zr2pfaa)<br>[![Deploy 80 GB (FP8)](https://img.shields.io/badge/Deploy_80_GB_%28FP8%29-673AB7?style=flat)](https://console.runpod.io/deploy?template=ty0aq8mrke)<br>[![Deploy 96 GB (BF16)](https://img.shields.io/badge/Deploy_96_GB_%28BF16%29-673AB7?style=flat)](https://console.runpod.io/deploy?template=6n758xgsg2) | [Benchmarks & notes](models/qwen/qwen4-35b-a3b/README.md) | - | - |
+
 ### Tencent
 
 | Model | Type | Min GPU | Deploy | Details | Article | Video |
