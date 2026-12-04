@@ -1,0 +1,33 @@
+{
+  "name": "Hy4 Flash (FP8)",
+  "lab": "Tencent",
+  "modality": [
+    "Multimodal"
+  ],
+  "summary": "Tencent Hunyuan's 220B open model with 1M context; image and text in, text out. FP8 weights on 4 or more 80 GB GPUs.",
+  "huggingface": "https://huggingface.co/tencent/Hy4-flash-FP8",
+  "params": "220B, 1M context. Image and text in, text out.",
+  "min_gpu": "4x 80 GB (4x H100, 4x H200 or 8x H200)",
+  "min_gpu_short": "4x 80 GB",
+  "last_tested": "2026-11-23",
+  "headline_benchmark": "77.5 tok/s on 8x H200, 76.3 on 4x H200, 71.4 on 4x H100 (median, one request at a time, vLLM with speculative decoding, FP8).",
+  "known_limits": [
+    "Needs 4 or more 80 GB GPUs.",
+    "One image per prompt, no video.",
+    "Open by default.",
+    "650 GB container disk."
+  ],
+  "templates": [
+    {
+      "label": "4x+ 80 GB",
+      "type": "pod",
+      "id": "aekne3q9yx",
+      "gpu": "4x H100 / 4x H200 / 8x H200",
+      "engine": "vLLM",
+      "public": true
+    }
+  ],
+  "article": null,
+  "video": null,
+  "images": []
+}

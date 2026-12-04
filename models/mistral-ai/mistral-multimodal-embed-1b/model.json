@@ -1,0 +1,53 @@
+{
+  "name": "Mistral Multimodal Embed 1B",
+  "lab": "Mistral AI",
+  "modality": [
+    "Embedding",
+    "Multimodal"
+  ],
+  "summary": "Mistral's 1.24B multimodal embedding model: text, image and video in, 1,024-d vectors out. Runs on a 16 GB card.",
+  "huggingface": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+  "params": "1.24B, 1,024-d embeddings. Apache-2.0.",
+  "min_gpu": "16 GB (RTX 2000 Ada); 24 GB card for longer text (RTX 4090, L4)",
+  "min_gpu_short": "16 GB",
+  "last_tested": "2026-12-03",
+  "headline_benchmark": "239 texts/s on H100; cheapest per text on RTX 2000 Ada (about 555,000 512-token texts per dollar).",
+  "known_limits": [
+    "Custom FastAPI server shipped inside the template (no vLLM recipe exists).",
+    "Open by default; set API_KEY to protect every route except /health.",
+    "Max text tokens: 32,768 on the 16 GB template, 45,000 on the 24 GB template.",
+    "Image and video speeds depend on the host CPU, so they are not ranked by GPU."
+  ],
+  "templates": [
+    {
+      "label": "16 GB",
+      "type": "pod",
+      "id": "g0zd8owiz3",
+      "gpu": "16 GB card",
+      "public": true
+    },
+    {
+      "label": "24 GB",
+      "type": "pod",
+      "id": "vgzykaym4v",
+      "gpu": "24 GB card",
+      "public": true
+    }
+  ],
+  "article": null,
+  "video": null,
+  "images": [
+    {
+      "file": "benchmarks/embedding-map-poster.png",
+      "caption": "Text and photos land on the same map: 2D projection of 5,000 COCO photos with real vectors from the template."
+    },
+    {
+      "file": "benchmarks/embedding-3d-still-space.png",
+      "caption": "Embedding space, 3D still."
+    },
+    {
+      "file": "benchmarks/embedding-vector-still.png",
+      "caption": "A vector from the template."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Amazon Ergo",
+  "lab": "Amazon",
+  "modality": [
+    "Text"
+  ],
+  "summary": "Amazon's open-weights 1.1T-parameter MoE (55B active, MXFP4) with a native 1M-token context, served with SGLang on 4x B300.",
+  "huggingface": "https://huggingface.co/Amazon-FMR/Ergo",
+  "params": "1.1T total / 55B active (MoE), MXFP4, 1M context",
+  "min_gpu": "4x B300 (Blackwell, host with CUDA 13.0+)",
+  "min_gpu_short": "4x B300",
+  "last_tested": "2026-12-01",
+  "headline_benchmark": "125.5 tok/s median on 4x B300 (SGLang, one request at a time). Needle test passed at 839,630 tokens.",
+  "known_limits": [
+    "Blackwell only (MXFP4 kernels need SM100+). Only 4x B300 was tested; 8x B200 was not.",
+    "The shipped launch command is not a recipe the Ergo docs list as verified for 4x B300: the docs' 4-GPU command targets GB300 and crashed at warmup on B300. It drops DeepEP and uses the all-reduce expert-parallel path instead.",
+    "Open by default: no API key. Anyone with the pod's proxy URL can use it.",
+    "First boot downloads about 626 GB (about 12 minutes) and needs a 1000 GB container disk.",
+    "Always reasons; reasoning tokens count as output."
+  ],
+  "templates": [
+    {
+      "label": "4x B300",
+      "type": "pod",
+      "id": "wh929lmdse",
+      "gpu": "4x B300 288GB",
+      "engine": "SGLang",
+      "price_per_hr": "$41.96/hr (Secure Cloud list rate, 2026-12-02)",
+      "public": true
+    }
+  ],
+  "article": null,
+  "video": null,
+  "images": [
+    {
+      "file": "benchmarks/ergo-speed-card.png",
+      "caption": "Speed card: 126 tok/s median on 4x B300."
+    },
+    {
+      "file": "benchmarks/ergo-minutes-per-task.png",
+      "caption": "Minutes to finish one agentic task (median of 3 runs) with OpenCode on Ergo."
+    },
+    {
+      "file": "benchmarks/pair-creative.jpg",
+      "caption": "One-shot creative tasks: a six-panel lighthouse comic and a Blender neon-alley chase shot."
+    },
+    {
+      "file": "benchmarks/pair-games.jpg",
+      "caption": "One-shot game builds."
+    },
+    {
+      "file": "benchmarks/pair-web.jpg",
+      "caption": "One-shot web builds."
+    },
+    {
+      "file": "benchmarks/pair-arcade-car.jpg",
+      "caption": "One-shot browser arcade game."
+    }
+  ]
+}

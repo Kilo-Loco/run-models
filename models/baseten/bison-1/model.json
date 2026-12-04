@@ -1,0 +1,31 @@
+{
+  "name": "bison-1",
+  "lab": "Baseten",
+  "modality": [
+    "Decision"
+  ],
+  "summary": "Baseten (baselabs) decision model: typed questions in, probabilities out. 31B dense.",
+  "huggingface": "https://huggingface.co/baselabs/bison-1",
+  "params": "31B dense",
+  "min_gpu": "80 GB (A100 80GB)",
+  "min_gpu_short": "80 GB (A100)",
+  "last_tested": "2026-11-21",
+  "headline_benchmark": "About 0.25 s for three questions on a short state, 2.0 s at 4k tokens (A100 80GB). 32,768 state tokens shipped.",
+  "known_limits": [
+    "Max state about 32k tokens on 80 GB (native 131k) because memory grows with the square of the length.",
+    "Text only.",
+    "Open by default; set API_KEY to require a key."
+  ],
+  "templates": [
+    {
+      "label": "A100 80GB",
+      "type": "pod",
+      "id": "vonno39apq",
+      "gpu": "A100 80GB",
+      "public": true
+    }
+  ],
+  "article": null,
+  "video": null,
+  "images": []
+}

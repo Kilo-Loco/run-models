@@ -1,0 +1,24 @@
+{
+  "name": "Nemotron-Labs-Image-30B-A3B",
+  "lab": "NVIDIA",
+  "modality": ["Image"],
+  "summary": "NVIDIA's autoregressive text-to-image model (30B MoE, 3B active) with a bundled decoder. Templates tested privately; not yet public.",
+  "huggingface": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
+  "params": "30B total / 3B active (MoE). Autoregressive image generator with a bundled decoder.",
+  "min_gpu": "80 GB (A100 80GB, H100 80GB, RTX PRO 6000 96GB). CUDA 13 host.",
+  "last_tested": "2026-11-25",
+  "headline_benchmark": "A100 80GB: 26 s per 1024x1024 image warm; 8 at once finish in 52 s (about 9 images/min, about $4 per 1,000 images). Serverless cold start 88 s with the Hugging Face model cache.",
+  "known_limits": [
+    "Only 1024x1024 and 1184x880 work.",
+    "Needs an 80 GB+ GPU and a CUDA 13 host.",
+    "Pod first boot downloads 124 GiB (about 18-25 minutes).",
+    "A seed repeats only under identical conditions.",
+    "Unrequested background text is often garbled."
+  ],
+  "templates": [
+    {"label": "80 GB", "type": "pod", "gpu": "A100 80GB / H100 80GB / RTX PRO 6000 96GB", "public": false}
+  ],
+  "article": null,
+  "video": null,
+  "images": []
+}

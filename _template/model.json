@@ -1,0 +1,20 @@
+{
+  "name": "Model Name",
+  "lab": "Lab Name",
+  "modality": ["Text"],
+  "summary": "One sentence: what the model is and what GPU it runs on.",
+  "huggingface": "https://huggingface.co/org/model",
+  "params": "e.g. 30B total / 3B active (MoE)",
+  "min_gpu": "e.g. 80 GB (A100 80GB)",
+  "last_tested": "YYYY-MM-DD",
+  "headline_benchmark": "One line we can quote.",
+  "known_limits": ["Each limit one bullet."],
+  "templates": [
+    {"label": "A100 80GB", "type": "pod", "id": "TEMPLATE_ID", "gpu": "A100 80GB", "price_per_hr": "$X.XX/hr (Secure Cloud list rate, YYYY-MM-DD)", "public": true}
+  ],
+  "article": null,
+  "video": null,
+  "images": [
+    {"file": "benchmarks/example.png", "caption": "What this image shows."}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Inkling 2 Mini",
+  "lab": "Thinking Machines",
+  "modality": [
+    "Text",
+    "Multimodal"
+  ],
+  "summary": "Thinking Machines' 26.4B MoE (3.4B active, looped layers): text and image in, text out, 1M native context.",
+  "huggingface": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+  "params": "26.4B total / 3.4B active (MoE, looped layers). 1M native context.",
+  "min_gpu": "24 GB with the 4-bit GGUF (RTX 4090). 32 GB for native weights (RTX PRO 4500, RTX 5090). 96 GB for the 1M context.",
+  "min_gpu_short": "24 GB (4-bit GGUF)",
+  "last_tested": "2026-11-21",
+  "headline_benchmark": "180 tok/s on RTX PRO 6000 (SGLang + DSpark, median). 69.5 tok/s on RTX 4090 (4-bit GGUF, median). 1M context on 96 GB.",
+  "known_limits": [
+    "Native weights need a Hopper or Blackwell GPU (H100 and A100 both failed). The 4-bit GGUF is the option for Ada and older cards.",
+    "vLLM templates are open with no API key; the SGLang and llama.cpp templates take an optional key."
+  ],
+  "templates": [
+    {
+      "label": "Pod",
+      "type": "pod",
+      "id": "8a3nnnad2v",
+      "public": true
+    }
+  ],
+  "article": {
+    "title": "Inkling 2 Mini on Runpod",
+    "url": "https://www.runpod.io/blog/inkling-2-mini-on-runpod"
+  },
+  "video": null,
+  "images": []
+}

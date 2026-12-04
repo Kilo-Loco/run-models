@@ -1,0 +1,50 @@
+<!-- GENERATED FILE: edit model.json / benchmarks.md and run `python3 scripts/build.py`. -->
+
+# Runpod model templates
+
+One-click Runpod templates for new open models, with the benchmarks we ran on them. Every model is listed under the lab that made it. Press **Deploy** to open the Runpod deploy flow for that template, or open the model's page for the benchmark visuals, limits, and links to the article and video.
+
+> Pod templates here are public community templates. They are tested on real pods, but they are not Runpod-built images. Each model page lists exactly what was tested and the known limits.
+
+## Models by lab
+
+### Amazon
+
+| Model | Type | Min GPU | Deploy | Details | Article | Video |
+|---|---|---|---|---|---|---|
+| **Amazon Ergo** | Text | 4x B300 | [![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=wh929lmdse) | [Benchmarks & notes](models/amazon/ergo/README.md) | - | - |
+
+### Baseten
+
+| Model | Type | Min GPU | Deploy | Details | Article | Video |
+|---|---|---|---|---|---|---|
+| **bison-1** | Decision | 80 GB (A100) | [![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=vonno39apq) | [Benchmarks & notes](models/baseten/bison-1/README.md) | - | - |
+| **groundhog-1** | Decision | 80 GB (A100) | [![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=74fqraafte) | [Benchmarks & notes](models/baseten/groundhog-1/README.md) | - | - |
+
+### Mistral AI
+
+| Model | Type | Min GPU | Deploy | Details | Article | Video |
+|---|---|---|---|---|---|---|
+| **Mistral Multimodal Embed 1B** | Embedding, Multimodal | 16 GB | [![Deploy 16 GB](https://img.shields.io/badge/Deploy_16_GB-673AB7?style=flat)](https://console.runpod.io/deploy?template=g0zd8owiz3)<br>[![Deploy 24 GB](https://img.shields.io/badge/Deploy_24_GB-673AB7?style=flat)](https://console.runpod.io/deploy?template=vgzykaym4v) | [Benchmarks & notes](models/mistral-ai/mistral-multimodal-embed-1b/README.md) | - | - |
+
+### Tencent
+
+| Model | Type | Min GPU | Deploy | Details | Article | Video |
+|---|---|---|---|---|---|---|
+| **Hy4 Flash (FP8)** | Multimodal | 4x 80 GB | [![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=aekne3q9yx) | [Benchmarks & notes](models/tencent/hy4-flash-fp8/README.md) | - | - |
+
+### Thinking Machines
+
+| Model | Type | Min GPU | Deploy | Details | Article | Video |
+|---|---|---|---|---|---|---|
+| **Inkling 2 Mini** | Text, Multimodal | 24 GB (4-bit GGUF) | [![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=8a3nnnad2v) | [Benchmarks & notes](models/thinking-machines/inkling-2-mini/README.md) | [Inkling 2 Mini on Runpod](https://www.runpod.io/blog/inkling-2-mini-on-runpod) | - |
+
+## In progress (templates not public yet)
+
+| Lab | Model | Status | Details |
+|---|---|---|---|
+| NVIDIA | **Nemotron-Labs-Image-30B-A3B** | Tested privately, not yet deployable | [Notes](models/nvidia/nemotron-labs-image-30b-a3b/README.md) |
+
+## Adding a model
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Copy `_template/`, fill in `model.json`, run `python3 scripts/build.py`, and open a PR. This README and the model pages are generated, so don't edit them by hand.
