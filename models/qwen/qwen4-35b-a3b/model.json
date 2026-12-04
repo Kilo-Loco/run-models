@@ -1,0 +1,55 @@
+{
+  "name": "Qwen4 35B A3B",
+  "lab": "Qwen",
+  "modality": [
+    "Text",
+    "Multimodal"
+  ],
+  "summary": "Qwen's 35B MoE (3B active) with hybrid linear and sparse attention and 1M native context. vLLM serves it from 48 GB with FP8 weights; 96 GB runs the BF16 weights.",
+  "huggingface": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "params": "35B / 3B active (MoE), plus a 20B n-gram embedding table (57B stored). 1M native context.",
+  "min_gpu": "48 GB (L40S) with FP8 weights at 62k context. 80 GB (H100) for the full 1M context. 96 GB (RTX PRO 6000) for BF16 weights at 800k.",
+  "min_gpu_short": "48 GB (FP8)",
+  "last_tested": "2026-12-03",
+  "headline_benchmark": "1M context on 80 GB (H100 SXM, FP8): code found at 819,353 tokens. About 300 tok/s on H100 SXM, 175 on RTX PRO 6000 (BF16), 110 on L40S (single requests, not the standard benchmark).",
+  "known_limits": [
+    "The 48 GB template holds 62,000 tokens of context and 32 concurrent requests. The 80 GB and 96 GB templates hold 1,048,576 and 800,000 tokens.",
+    "Open by default with no API key option. The container logs a note saying so.",
+    "Thinking is on by default, so replies include reasoning. Set reasoning_effort to low or off to shorten them.",
+    "Image and video input were not tested; only text chat, tool calls and long-context retrieval were.",
+    "Only the L40S, H100 SXM and RTX PRO 6000 Server Edition were tested. H100 PCIe, H100 NVL, H200, A100 and Blackwell data-center cards were not.",
+    "First start takes 12 minutes or more (image pull plus 56 GiB FP8 or 106 GiB BF16 weights)."
+  ],
+  "templates": [
+    {
+      "label": "48 GB (FP8)",
+      "type": "pod",
+      "id": "668zr2pfaa",
+      "gpu": "L40S 48GB",
+      "engine": "vLLM",
+      "price_per_hr": "$1.09/hr (Secure Cloud list rate, 2026-12-03)",
+      "public": true
+    },
+    {
+      "label": "80 GB (FP8)",
+      "type": "pod",
+      "id": "ty0aq8mrke",
+      "gpu": "H100 SXM 80GB",
+      "engine": "vLLM",
+      "price_per_hr": "$4.39/hr (Secure Cloud list rate, 2026-12-03)",
+      "public": true
+    },
+    {
+      "label": "96 GB (BF16)",
+      "type": "pod",
+      "id": "6n758xgsg2",
+      "gpu": "RTX PRO 6000 96GB",
+      "engine": "vLLM",
+      "price_per_hr": "$2.69/hr (Secure Cloud list rate, 2026-12-03)",
+      "public": true
+    }
+  ],
+  "article": null,
+  "video": null,
+  "images": []
+}
