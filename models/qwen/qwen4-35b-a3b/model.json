@@ -11,14 +11,16 @@
   "min_gpu": "48 GB (L40S) with FP8 weights at 62k context. 80 GB (H100) for the full 1M context. 96 GB (RTX PRO 6000) for BF16 weights at 800k.",
   "min_gpu_short": "48 GB (FP8)",
   "last_tested": "2026-12-03",
-  "headline_benchmark": "1M context on 80 GB (H100 SXM, FP8): code found at 819,353 tokens. About 300 tok/s on H100 SXM, 175 on RTX PRO 6000 (BF16), 110 on L40S (single requests, not the standard benchmark).",
+  "headline_benchmark": "336 tok/s on code (304 overall median) on one H100 SXM, FP8, one request at a time. The first answer passed on 10 of 10 coding tasks at the default thinking level on all three cards. 1M context on 80 GB.",
   "known_limits": [
     "The 48 GB template holds 62,000 tokens of context and 32 concurrent requests. The 80 GB and 96 GB templates hold 1,048,576 and 800,000 tokens.",
+    "Does not fit a 24 GB card: the FP8 weights alone are 37 GiB. The smallest card tested is 48 GB.",
     "Open by default with no API key option. The container logs a note saying so.",
-    "Thinking is on by default, so replies include reasoning. Set reasoning_effort to low or off to shorten them.",
-    "Image and video input were not tested; only text chat, tool calls and long-context retrieval were.",
+    "Thinking is on by default, so replies include reasoning. Set reasoning_effort to low or off to shorten them; with it off, 1 to 2 of the 10 coding tasks failed on the first answer.",
+    "The task results are 10 tasks with one attempt each, so differences of a task or two between cards are noise.",
+    "Image and video input were not tested; only text chat, tool calls, coding tasks and long-context retrieval were.",
     "Only the L40S, H100 SXM and RTX PRO 6000 Server Edition were tested. H100 PCIe, H100 NVL, H200, A100 and Blackwell data-center cards were not.",
-    "First start takes 12 minutes or more (image pull plus 56 GiB FP8 or 106 GiB BF16 weights)."
+    "A cold start takes 12 to 20 minutes (image pull plus 56 GiB FP8 or 106 GiB BF16 weights). One H100 host with a slow download timed out while loading and was replaced."
   ],
   "templates": [
     {
@@ -51,5 +53,34 @@
   ],
   "article": null,
   "video": null,
-  "images": []
+  "images": [
+    {
+      "file": "benchmarks/qwen4-speed-card.png",
+      "caption": "Speed card: 336 tok/s on code (304 overall median) on one H100 SXM; 174 on RTX PRO 6000 and 116 on L40S."
+    },
+    {
+      "file": "benchmarks/qwen4-time-per-task.png",
+      "caption": "Time to finish one coding task at each thinking level (median of 10 tasks, whisker = fastest to slowest)."
+    },
+    {
+      "file": "benchmarks/qwen4-first-answer-passes.png",
+      "caption": "Tasks whose first answer passed the hidden tests, out of 10, one attempt each."
+    },
+    {
+      "file": "benchmarks/qwen4-task-grid.png",
+      "caption": "Which of the 10 tasks passed, by card and thinking level."
+    },
+    {
+      "file": "benchmarks/qwen4-energy-per-task.png",
+      "caption": "GPU energy per finished task (whole-GPU board power, host not included)."
+    },
+    {
+      "file": "benchmarks/qwen4-cost-per-task.png",
+      "caption": "Pod cost per finished task at list price, one user at a time."
+    },
+    {
+      "file": "benchmarks/qwen4-context-window.png",
+      "caption": "Context window each template ships, and that the weights do not fit a 24 GB card."
+    }
+  ]
 }
