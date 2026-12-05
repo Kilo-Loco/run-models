@@ -1,0 +1,36 @@
+{
+  "name": "Reflection Beam 1.0 501B A23B",
+  "lab": "Reflection",
+  "modality": [
+    "Text"
+  ],
+  "summary": "Reflection's open-weights 501B-parameter MoE (23B active, NVFP4 build, 273 GiB) with a native 1M-token context, served with vLLM on 4x B300.",
+  "huggingface": "https://huggingface.co/reflection/Beam-1.0-501B-A23B-NVFP4",
+  "params": "501B total / 23B active (MoE), NVFP4, 1M context",
+  "min_gpu": "4x B300 (288 GB each; Reflection's docs list four B300 SXM on NVLink)",
+  "min_gpu_short": "4x B300",
+  "last_tested": "2026-12-05",
+  "headline_benchmark": "Needle test passed at 855,707 tokens (82% of the 1M window) in 27 s on 4x B300 (vLLM).",
+  "known_limits": [
+    "Only 4x B300 was tested. Other cards (B200, H100, H200) and the BF16 and FP8 builds were not tested.",
+    "Open by default: no API key. Anyone with the pod's proxy URL can use it.",
+    "First boot downloads about 277 GiB (weights plus the 3.6 GiB DFlash2 drafter) and needs a 600 GB container disk. Healthy about 11 minutes after the pod was created in our test.",
+    "Ships the full 1,048,576-token window with 8 concurrent requests. Reflection's own vLLM guide uses 262,144; set the MAX_MODEL_LEN environment variable to lower it.",
+    "Outputs were not checked against a reference. Tests were health, chat, a tool call and a long-input retrieval check, not a quality evaluation.",
+    "Speed was not benchmarked with the standard method."
+  ],
+  "templates": [
+    {
+      "label": "4x B300",
+      "type": "pod",
+      "id": "wpty8dzq4d",
+      "gpu": "4x B300 288GB",
+      "engine": "vLLM",
+      "price_per_hr": "$37.16/hr (Secure Cloud list rate, 2026-12-05)",
+      "public": true
+    }
+  ],
+  "article": null,
+  "video": null,
+  "images": []
+}

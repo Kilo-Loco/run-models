@@ -33,6 +33,12 @@ One-click Runpod templates for new open models, with the benchmarks we ran on th
 |---|---|---|---|---|---|---|
 | **Qwen4 35B A3B** | Text, Multimodal | 48 GB (FP8) | [![Deploy 48 GB (FP8)](https://img.shields.io/badge/Deploy_48_GB_%28FP8%29-673AB7?style=flat)](https://console.runpod.io/deploy?template=668zr2pfaa)<br>[![Deploy 80 GB (FP8)](https://img.shields.io/badge/Deploy_80_GB_%28FP8%29-673AB7?style=flat)](https://console.runpod.io/deploy?template=ty0aq8mrke)<br>[![Deploy 96 GB (BF16)](https://img.shields.io/badge/Deploy_96_GB_%28BF16%29-673AB7?style=flat)](https://console.runpod.io/deploy?template=6n758xgsg2) | [Benchmarks & notes](models/qwen/qwen4-35b-a3b/README.md) | - | - |
 
+### Reflection
+
+| Model | Type | Min GPU | Deploy | Details | Article | Video |
+|---|---|---|---|---|---|---|
+| **Reflection Beam 1.0 501B A23B** | Text | 4x B300 | [![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=wpty8dzq4d) | [Benchmarks & notes](models/reflection/beam-1-0-501b-a23b/README.md) | - | - |
+
 ### Tencent
 
 | Model | Type | Min GPU | Deploy | Details | Article | Video |
