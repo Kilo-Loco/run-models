@@ -12,7 +12,7 @@ One-click Runpod templates for new open models, with the benchmarks we ran on th
 
 | Model | Type | Min GPU | Deploy | Details | Article | Video |
 |---|---|---|---|---|---|---|
-| **Amazon Ergo** | Text | 4x B300 | [![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=wh929lmdse) | [Benchmarks & notes](models/amazon/ergo/README.md) | [How to Run Amazon Ergo on Runpod: Setup and Benchmarks](https://www.runpod.io/blog/how-to-run-amazon-ergo-on-runpod) | - |
+| **Amazon Ergo** | Text | 4x B300 | [![Deploy 4x B300](https://img.shields.io/badge/Deploy_4x_B300-673AB7?style=flat)](https://console.runpod.io/deploy?template=wh929lmdse)<br>[![Deploy 8x B300](https://img.shields.io/badge/Deploy_8x_B300-673AB7?style=flat)](https://console.runpod.io/deploy?template=0mbmymnoc8) | [Benchmarks & notes](models/amazon/ergo/README.md) | [How to Run Amazon Ergo on Runpod: Setup and Benchmarks](https://www.runpod.io/blog/how-to-run-amazon-ergo-on-runpod) | - |
 
 ### Baseten
 
