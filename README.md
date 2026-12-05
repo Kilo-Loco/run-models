@@ -27,6 +27,12 @@ One-click Runpod templates for new open models, with the benchmarks we ran on th
 |---|---|---|---|---|---|---|
 | **Mistral Multimodal Embed 1B** | Embedding, Multimodal | 16 GB | [![Deploy 16 GB](https://img.shields.io/badge/Deploy_16_GB-673AB7?style=flat)](https://console.runpod.io/deploy?template=g0zd8owiz3)<br>[![Deploy 24 GB](https://img.shields.io/badge/Deploy_24_GB-673AB7?style=flat)](https://console.runpod.io/deploy?template=vgzykaym4v) | [Benchmarks & notes](models/mistral-ai/mistral-multimodal-embed-1b/README.md) | - | - |
 
+### NVIDIA
+
+| Model | Type | Min GPU | Deploy | Details | Article | Video |
+|---|---|---|---|---|---|---|
+| **Nemotron 3 Ultra 550B A55B** | Text | 4x B300 | [![Deploy vLLM, 4x B300](https://img.shields.io/badge/Deploy_vLLM%2C_4x_B300-673AB7?style=flat)](https://console.runpod.io/deploy?template=m1sf6mcoj9)<br>[![Deploy SGLang, 4x B300](https://img.shields.io/badge/Deploy_SGLang%2C_4x_B300-673AB7?style=flat)](https://console.runpod.io/deploy?template=sul3uuj9pp) | [Benchmarks & notes](models/nvidia/nemotron-3-ultra-550b-a55b/README.md) | - | - |
+
 ### Qwen
 
 | Model | Type | Min GPU | Deploy | Details | Article | Video |

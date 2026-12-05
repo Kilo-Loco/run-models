@@ -1,0 +1,46 @@
+{
+  "name": "Nemotron 3 Ultra 550B A55B",
+  "lab": "NVIDIA",
+  "modality": [
+    "Text"
+  ],
+  "summary": "NVIDIA's open-weights 550B-parameter hybrid MoE (55B active, NVFP4 build, 328 GiB) with a native 1M-token context, served with vLLM or SGLang on 4x B300.",
+  "huggingface": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+  "params": "550B total / 55B active (Mamba-2 + MoE + attention hybrid), NVFP4 routed experts with FP8 Mamba and shared-expert layers, 1M context",
+  "min_gpu": "4x B300 (288 GB each; NVIDIA's card also lists 4x B200, GB200 and GB300, and 8x H100, which we did not test)",
+  "min_gpu_short": "4x B300",
+  "last_tested": "2026-12-05",
+  "headline_benchmark": "Needle test passed at 874,669 tokens (83% of the 1M window) on 4x B300, in 39 s on vLLM and 50 s on SGLang.",
+  "known_limits": [
+    "Only 4x B300 was tested. B200, GB200, GB300 and 8x H100 (which NVIDIA's card lists) and the BF16 build were not tested.",
+    "Open by default: no API key. Anyone with the pod's proxy URL can use it.",
+    "First boot downloads about 328 GiB of weights and needs a 700 GB container disk. Healthy about 13 minutes after the pod was created on vLLM and about 10 on SGLang in our tests. Needs a host with CUDA 13.",
+    "Ships the model's full 1,048,576-token window on both engines. The KV cache is not the limit: vLLM reported room for 8.9M tokens and SGLang for 30.6M.",
+    "On SGLang, tool calls together with reasoning need chat_template_kwargs {enable_thinking: true, force_nonempty_content: true} in the request, as NVIDIA's card says.",
+    "Outputs were not checked against a reference. Tests were health, chat, a tool call and a long-input retrieval check, not a quality evaluation.",
+    "Speed was not benchmarked with the standard method."
+  ],
+  "templates": [
+    {
+      "label": "vLLM, 4x B300",
+      "type": "pod",
+      "id": "m1sf6mcoj9",
+      "gpu": "4x B300 288GB",
+      "engine": "vLLM",
+      "price_per_hr": "$37.16/hr (Secure Cloud list rate, 2026-12-05)",
+      "public": true
+    },
+    {
+      "label": "SGLang, 4x B300",
+      "type": "pod",
+      "id": "sul3uuj9pp",
+      "gpu": "4x B300 288GB",
+      "engine": "SGLang",
+      "price_per_hr": "$37.16/hr (Secure Cloud list rate, 2026-12-05)",
+      "public": true
+    }
+  ],
+  "article": null,
+  "video": null,
+  "images": []
+}
