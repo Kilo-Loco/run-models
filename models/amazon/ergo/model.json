@@ -9,12 +9,13 @@
   "params": "1.1T total / 55B active (MoE), MXFP4, 1M context",
   "min_gpu": "4x B300 (Blackwell, host with CUDA 13.0+)",
   "min_gpu_short": "4x B300",
-  "last_tested": "2026-12-01",
+  "last_tested": "2026-12-05",
   "headline_benchmark": "125.5 tok/s median on 4x B300 (SGLang, one request at a time). Needle test passed at 839,630 tokens.",
   "known_limits": [
-    "Blackwell only (MXFP4 kernels need SM100+). Only 4x B300 was tested; 8x B200 was not.",
+    "Blackwell only (MXFP4 kernels need SM100+). Only B300 was tested (4x and 8x); B200 was not.",
     "The shipped launch command is not a recipe the Ergo docs list as verified for 4x B300: the docs' 4-GPU command targets GB300 and crashed at warmup on B300. It drops DeepEP and uses the all-reduce expert-parallel path instead.",
     "Open by default: no API key. Anyone with the pod's proxy URL can use it.",
+    "The 8x B300 launch command is the cookbook's Low Latency recipe, which the cookbook lists as Not Verified on B300. Its `--mem-fraction-static 0.85` crashed prefill CUDA graph capture here (about 3.6 GB per GPU left for an 11.5 GB graph), so it ships with 0.75.",
     "First boot downloads about 626 GB (about 12 minutes) and needs a 1000 GB container disk.",
     "Always reasons; reasoning tokens count as output."
   ],
@@ -26,6 +27,15 @@
       "gpu": "4x B300 288GB",
       "engine": "SGLang",
       "price_per_hr": "$41.96/hr (Secure Cloud list rate, 2026-12-02)",
+      "public": true
+    },
+    {
+      "label": "8x B300",
+      "type": "pod",
+      "id": "0mbmymnoc8",
+      "gpu": "8x B300 288GB",
+      "engine": "SGLang",
+      "price_per_hr": "$74.32/hr (Secure Cloud list rate, 2026-12-05)",
       "public": true
     }
   ],
