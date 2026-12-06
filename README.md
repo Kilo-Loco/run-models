@@ -56,7 +56,7 @@ One-click Runpod templates for new open models, with the benchmarks we ran on th
 | Model | Type | Min GPU | Deploy | Details | Article | Video |
 |---|---|---|---|---|---|---|
 | **Inkling 2 Mini** | Text, Multimodal | 24 GB (4-bit GGUF) | [![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=8a3nnnad2v) | [Benchmarks & notes](models/thinking-machines/inkling-2-mini/README.md) | [Inkling 2 Mini on Runpod](https://www.runpod.io/blog/inkling-2-mini-on-runpod) | - |
-| **Inkling 2 Small** | Text, Multimodal | 4x B300 (1,152 GB) | [![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=qbif0ovahl) | [Benchmarks & notes](models/thinking-machines/inkling-2-small/README.md) | - | - |
+| **Inkling 2 Small** | Text, Multimodal | 4x B300 (1,152 GB) | [![Deploy 4x B300 (1M context)](https://img.shields.io/badge/Deploy_4x_B300_%281M_context%29-673AB7?style=flat)](https://console.runpod.io/deploy?template=qbif0ovahl)<br>[![Deploy 4x B300 (faceoff: 131k context, no speculative decoding)](https://img.shields.io/badge/Deploy_4x_B300_%28faceoff%3A_131k_context%2C_no_speculative_decoding%29-673AB7?style=flat)](https://console.runpod.io/deploy?template=jj2cjya4vm) | [Benchmarks & notes](models/thinking-machines/inkling-2-small/README.md) | - | - |
 
 ## In progress (templates not public yet)
 

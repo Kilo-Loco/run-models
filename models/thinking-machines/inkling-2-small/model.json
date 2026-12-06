@@ -10,17 +10,18 @@
   "params": "594B total / 17B active (MoE). 1M native context. NVFP4 weights, 363 GiB on disk.",
   "min_gpu": "4x B300 (1,152 GB) for the full 1M context. 2x B300 (576 GB) loads the weights but holds only about 255k tokens of context.",
   "min_gpu_short": "4x B300 (1,152 GB)",
-  "last_tested": "2026-12-05",
+  "last_tested": "2026-12-06",
   "headline_benchmark": "Full 1,048,576-token context on 4x B300: a code hidden in 898,632 tokens of text was found in 25.3 s.",
   "known_limits": [
     "Needs four B300 GPUs on a host with CUDA 13.2. Two B300s fit the weights (184 GiB per GPU) but the context cache holds only about 255k tokens, not 1M.",
     "Runs a vLLM nightly build pinned to commit f8d3513 (version 0.35.0rc1.dev290), because the release that supports this model was not out on 2026-12-05.",
     "Open by default with no API key option. The container logs a note saying so.",
+    "The faceoff template ships 131,072 context, no speculative decoding and 8 concurrent sequences, so it can be compared like for like with other models. A single-prompt check through Runpod's proxy gave 252 and 271 tok/s on it, against 529 and 613 on the 1M template (which has speculative decoding on); both are sanity checks, not published numbers.",
     "A standardized speed benchmark was not run. A single-prompt check through Runpod's proxy gave 529 and 613 tok/s on the 4x B300 pod, which is a sanity check and not a published number.",
     "Image input was tested once with a two-color image. Output quality against a reference was not tested.",
     "Only B300 hosts were tested. B200, H200 and GB200 were not.",
-    "The template uses the recipe's 256 concurrent sequences. Concurrent load was not tested.",
-    "A cold start took 7.7 minutes in the one 4x B300 boot measured (image pull, 363 GiB download, load, graph capture)."
+    "The 1M template uses the recipe's 256 concurrent sequences; the faceoff template uses 8. Concurrent load was not tested.",
+    "A cold start took 7.7 minutes in the one 1M-template boot measured and about 6.5 minutes (health at 388 s) in the one faceoff-template boot: image pull, 363 GiB download, load and graph capture. Another host (a 2x B300 test pod) took about 9.5 minutes for the image pull alone, so expect variation."
   ],
   "templates": [
     {
@@ -30,6 +31,15 @@
       "gpu": "4x B300 288GB",
       "engine": "vLLM",
       "price_per_hr": "$37.16/hr (Secure Cloud list rate, 2026-12-05)",
+      "public": true
+    },
+    {
+      "label": "4x B300 (faceoff: 131k context, no speculative decoding)",
+      "type": "pod",
+      "id": "jj2cjya4vm",
+      "gpu": "4x B300 288GB",
+      "engine": "vLLM",
+      "price_per_hr": "$37.16/hr (Secure Cloud list rate, 2026-12-06)",
       "public": true
     }
   ],
