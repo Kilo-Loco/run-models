@@ -63,6 +63,7 @@ One-click Runpod templates for new open models, with the benchmarks we ran on th
 | Lab | Model | Status | Details |
 |---|---|---|---|
 | NVIDIA | **Nemotron-Labs-Image-30B-A3B** | Tested privately, not yet deployable | [Notes](models/nvidia/nemotron-labs-image-30b-a3b/README.md) |
+| Z.ai | **GLM-5.4** | Tested privately, not yet deployable | [Notes](models/z-ai/glm-5-4/README.md) |
 
 ## Adding a model
 
