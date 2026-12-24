@@ -1,0 +1,34 @@
+{
+  "name": "GLM-5.4",
+  "lab": "Z.ai",
+  "modality": ["Text"],
+  "summary": "Z.ai's 754B-parameter open-weights MoE reasoning model with a 1M-token context, served with vLLM on 8x B200.",
+  "huggingface": "https://huggingface.co/zai-org/GLM-5.4",
+  "params": "754B total / about 32B active (MoE), MXFP8 weights (727 GiB), 1M context",
+  "min_gpu": "8x B200 (180 GB each), the only setup we tested",
+  "min_gpu_short": "8x B200",
+  "last_tested": "2026-12-23",
+  "headline_benchmark": "8x B200: 89.3 tok/s for one user, 3,259 tok/s in total for 128 users at once ($6.13 per 1M output tokens if the pod stays busy).",
+  "known_limits": [
+    "Image and video input is unreliable on this setup, so only text is listed. When both sides of an image are multiples of 28 pixels (224x224, 448x448, 896x896), the server returned wrong answers with no error: 11 of 96 correct, against 72 of 72 at other sizes. The cause is not known.",
+    "Only 8x B200 was tested. No other card or GPU count was tried.",
+    "First boot takes about 26 minutes: it downloads 727 GiB of weights and compiles kernels. The template uses a 1,500 GB container disk and needs a CUDA 13 host.",
+    "Open by default: no API key. Anyone with the pod's proxy URL can use it.",
+    "Thinking is always on and defaults to max, so a visible answer took a median of 8.5 s. Setting reasoning_effort to low cut that to 0.07 s; answer quality was not compared.",
+    "Expensive for one person: $228 per 1M output tokens with a single user, because the whole pod serves one request.",
+    "A new question about an already loaded document sometimes missed the cache (5 of 15) and took the full first-read time.",
+    "Custom GLM-5.4 License: read it before commercial use. It asks some large Model-as-a-Service operators to pass a Z.ai security review.",
+    "No recognized quality benchmark (GPQA, AIME, SWE-bench, Terminal-Bench) was run."
+  ],
+  "templates": [
+    {"label": "vLLM, 8x B200", "type": "pod", "id": "k0uwtgimvj", "gpu": "8x B200 180GB", "engine": "vLLM", "price_per_hr": "$71.92/hr (Secure Cloud list rate, 2026-12-23)", "public": true}
+  ],
+  "article": null,
+  "video": null,
+  "images": [
+    {"file": "benchmarks/glm-5-4-users-speed.png", "caption": "Total output speed of one 8x B200 pod with 1 to 128 users at once. Higher is better."},
+    {"file": "benchmarks/glm-5-4-cost-per-million.png", "caption": "Pod cost per 1M output tokens, assuming the pod is constantly busy at that level. Lower is better."},
+    {"file": "benchmarks/glm-5-4-long-documents.png", "caption": "Time to first token on long documents: first read against a follow-up that hits the cache. Lower is better."},
+    {"file": "benchmarks/glm-5-4-wait-for-answer.png", "caption": "Wait for the first word of the visible answer at max and low thinking. Lower is better."}
+  ]
+}
