@@ -73,6 +73,8 @@ Two-color video clips behaved the same way: 0 of 10 at 224x224, 20 of 20 at othe
 
 A pod created from the saved template, with one extra port opened to download results, was ready about 26 minutes after creation. Text, a tool call and a 400x200 image passed. A 224x224 video failed, as described above.
 
+The tested template was private. The public one is a copy in another account with the same image, launch command, disk, port and environment; only its startup log note was corrected. The public copy has not been booted separately.
+
 ### Not tested
 
 Quality on a recognized benchmark, comparison with other models, more than 128 users, cards other than 8x B200, and other engines.

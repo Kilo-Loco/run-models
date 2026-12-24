@@ -2,7 +2,7 @@
   "name": "GLM-5.4",
   "lab": "Z.ai",
   "modality": ["Text"],
-  "summary": "Z.ai's 754B-parameter open-weights MoE reasoning model with a 1M-token context, served with vLLM on 8x B200. The template was tested privately and is not public yet.",
+  "summary": "Z.ai's 754B-parameter open-weights MoE reasoning model with a 1M-token context, served with vLLM on 8x B200.",
   "huggingface": "https://huggingface.co/zai-org/GLM-5.4",
   "params": "754B total / about 32B active (MoE), MXFP8 weights (727 GiB), 1M context",
   "min_gpu": "8x B200 (180 GB each), the only setup we tested",
@@ -21,7 +21,7 @@
     "No recognized quality benchmark (GPQA, AIME, SWE-bench, Terminal-Bench) was run."
   ],
   "templates": [
-    {"label": "vLLM, 8x B200", "type": "pod", "gpu": "8x B200 180GB", "engine": "vLLM", "price_per_hr": "$71.92/hr (Secure Cloud list rate, 2026-12-23)", "public": false}
+    {"label": "vLLM, 8x B200", "type": "pod", "id": "k0uwtgimvj", "gpu": "8x B200 180GB", "engine": "vLLM", "price_per_hr": "$71.92/hr (Secure Cloud list rate, 2026-12-23)", "public": true}
   ],
   "article": null,
   "video": null,

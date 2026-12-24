@@ -4,9 +4,9 @@
 
 *Z.ai* · Text
 
-Z.ai's 754B-parameter open-weights MoE reasoning model with a 1M-token context, served with vLLM on 8x B200. The template was tested privately and is not public yet.
+Z.ai's 754B-parameter open-weights MoE reasoning model with a 1M-token context, served with vLLM on 8x B200.
 
-> No public template yet. It was tested privately and will be listed here once it is public.
+[![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=k0uwtgimvj)
 
 | | |
 |---|---|
@@ -15,6 +15,12 @@ Z.ai's 754B-parameter open-weights MoE reasoning model with a 1M-token context, 
 | **Min GPU** | 8x B200 (180 GB each), the only setup we tested |
 | **Last tested** | 2026-12-23 |
 | **Headline** | 8x B200: 89.3 tok/s for one user, 3,259 tok/s in total for 128 users at once ($6.13 per 1M output tokens if the pod stays busy). |
+
+## Templates
+
+| Template | Type | GPU | Price | Deploy |
+|---|---|---|---|---|
+| vLLM, 8x B200 | pod | 8x B200 180GB | $71.92/hr (Secure Cloud list rate, 2026-12-23) | [`k0uwtgimvj`](https://console.runpod.io/deploy?template=k0uwtgimvj) |
 
 ## Known limits
 
@@ -104,6 +110,8 @@ Two-color video clips behaved the same way: 0 of 10 at 224x224, 20 of 20 at othe
 ### Smoke test and boot
 
 A pod created from the saved template, with one extra port opened to download results, was ready about 26 minutes after creation. Text, a tool call and a 400x200 image passed. A 224x224 video failed, as described above.
+
+The tested template was private. The public one is a copy in another account with the same image, launch command, disk, port and environment; only its startup log note was corrected. The public copy has not been booted separately.
 
 ### Not tested
 

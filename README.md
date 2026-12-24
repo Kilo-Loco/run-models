@@ -58,12 +58,17 @@ One-click Runpod templates for new open models, with the benchmarks we ran on th
 | **Inkling 2 Mini** | Text, Multimodal | 24 GB (4-bit GGUF) | [![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=8a3nnnad2v) | [Benchmarks & notes](models/thinking-machines/inkling-2-mini/README.md) | [Inkling 2 Mini on Runpod](https://www.runpod.io/blog/inkling-2-mini-on-runpod) | - |
 | **Inkling 2 Small** | Text, Multimodal | 4x B300 (1,152 GB) | [![Deploy 4x B300 (1M context)](https://img.shields.io/badge/Deploy_4x_B300_%281M_context%29-673AB7?style=flat)](https://console.runpod.io/deploy?template=qbif0ovahl)<br>[![Deploy 4x B300 (faceoff: 131k context, no speculative decoding)](https://img.shields.io/badge/Deploy_4x_B300_%28faceoff%3A_131k_context%2C_no_speculative_decoding%29-673AB7?style=flat)](https://console.runpod.io/deploy?template=jj2cjya4vm) | [Benchmarks & notes](models/thinking-machines/inkling-2-small/README.md) | - | - |
 
+### Z.ai
+
+| Model | Type | Min GPU | Deploy | Details | Article | Video |
+|---|---|---|---|---|---|---|
+| **GLM-5.4** | Text | 8x B200 | [![Deploy on Runpod](https://img.shields.io/badge/Deploy_on_Runpod-673AB7?style=flat)](https://console.runpod.io/deploy?template=k0uwtgimvj) | [Benchmarks & notes](models/z-ai/glm-5-4/README.md) | - | - |
+
 ## In progress (templates not public yet)
 
 | Lab | Model | Status | Details |
 |---|---|---|---|
 | NVIDIA | **Nemotron-Labs-Image-30B-A3B** | Tested privately, not yet deployable | [Notes](models/nvidia/nemotron-labs-image-30b-a3b/README.md) |
-| Z.ai | **GLM-5.4** | Tested privately, not yet deployable | [Notes](models/z-ai/glm-5-4/README.md) |
 
 ## Adding a model
 
